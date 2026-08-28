@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Backend Connection Test</title>
+    <style>
+        body { font-family: sans-serif; text-align: center; padding: 50px; }
+        .success { color: green; font-size: 24px; font-weight: bold; }
+        .error { color: red; font-size: 24px; font-weight: bold; }
+    </style>
+</head>
+<body>
+    <h1>MxRollover Backend Test</h1>
+    <button onclick="testConnection()" style="padding: 15px; font-size: 18px; cursor: pointer;">Test Backend Connection</button>
+    <div id="result" style="margin-top: 20px;"></div>
+
+    <script>
+        async function testConnection() {
+            const resultDiv = document.getElementById('result');
+            resultDiv.innerHTML = 'Testing... please wait (may take 50 seconds due to free tier spin-up)...';
+            
+            try {
+                const response = await fetch('https://mxrollover-backend-jpyd.onrender.com/api/health', {
+                    method: 'GET',
+                    mode: 'cors' // Important for GitHub Pages
+                });
+                
+                const data = await response.json();
+                
+                if (data.status === 'OK') {
+                    resultDiv.innerHTML = `<div class="success">SUCCESS! Database is Connected! <br> Time: ${data.timestamp}</div>`;
+                } else {
+                    resultDiv.innerHTML = `<div class="error">Backend is running, but Database failed: ${data.error}</div>`;
+                }
+            } catch (error) {
+                resultDiv.innerHTML = `<div class="error">ERROR: ${error.message}</div>`;
+            }
+        }
+    </script>
+</body>
+</html>
